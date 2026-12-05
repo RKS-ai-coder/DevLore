@@ -1,9 +1,13 @@
-import React, { useState} from 'react'
+import { useState } from 'react'
 
 function QuickReview(props) {
 
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
-  
+
+  if (!props.questions || props.questions.length === 0) {
+    return null;
+  }
+
   const currentReviewQuestion = props.questions[activeReviewIndex];
   const userAnswer = props.selectedOption[activeReviewIndex];
   const correctOption = currentReviewQuestion.correctAnswer;

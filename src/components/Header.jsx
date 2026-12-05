@@ -1,6 +1,5 @@
-import React from 'react'
 import { useNavigate } from "react-router-dom";
-import homeImg from '../assets/home.png';
+import homeImg from '../assets/home.webp';
 
 const Header = () => {
 
@@ -15,7 +14,7 @@ const Header = () => {
         <button className="start-trivia" onClick={() => navigate("/quests")}>Start Trivia</button>
       </div>
       <div className="header-img">
-        <img src={homeImg} alt="header-image" />
+        <img src={homeImg} alt="Trivia globe, open book, and study scene" width={524} height={532} loading="lazy" />
       </div>
     </header>
   )

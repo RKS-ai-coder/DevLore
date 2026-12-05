@@ -1,5 +1,3 @@
-import React, { useState} from 'react'
-
 function ResultPrizes(props) {
 
   const difficulty = props.questions[0].difficulty

@@ -1,37 +1,32 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Nav from "./components/Nav";
-import Footer from "./components/Footer";
 import Storage from "./utils/Storage";
-import rank1 from './assets/rank1.png';
-import rank2 from './assets/rank2.png';
-import rank3 from './assets/rank3.png';
-import trophy from './assets/trophy.png';
+import rank1 from './assets/rank1.webp';
+import rank2 from './assets/rank2.webp';
+import rank3 from './assets/rank3.webp';
+import trophy from './assets/trophy.webp';
+
+const getRankedUsers = () => {
+  const records = Storage.get("leaderboardUsers") || [];
+  return [...records].sort((a, b) => {
+    if (b.level !== a.level) return b.level - a.level;
+    return b.xp - a.xp;
+  });
+};
 
 const Leaderboard = () => {
-  const [rankings, setRankings] = useState([]);
-
-  const loadAndRankUsers = () => {
-    const records = Storage.get("leaderboardUsers") || [];
-    const sorted = [...records].sort((a, b) => {
-      if (b.level !== a.level) return b.level - a.level;
-      return b.xp - a.xp;
-    });
-    setRankings(sorted);
-  };
+  const [rankings, setRankings] = useState(() => getRankedUsers());
 
   useEffect(() => {
-
-    loadAndRankUsers();
-
     // Automatically reloads the leaderboard if another tab updates the "leaderboardUsers" key in localStorage
     const handleStorageChange = (e) => {
       if (e.key === "leaderboardUsers") {
-        loadAndRankUsers();
+        setRankings(getRankedUsers());
       }
     };
 
     window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange)
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
   return (
@@ -40,7 +35,7 @@ const Leaderboard = () => {
       <main className="leaderboard-page" style={{ minHeight: '75vh', padding: '40px 0' }}>
         <div className="leaderboard-container">
           <div className="leaderboard-header">
-            <img src={trophy} alt="Trophy Icon" className="leaderboard-header-img" /> 
+            <img src={trophy} alt="Trophy Icon" className="leaderboard-header-img" width={48} height={48} loading="lazy" /> 
             <h2>Rankings</h2>
             <p>Compete for the highest level and total XP execution records inside the realm</p>
           </div>
@@ -55,11 +50,11 @@ const Leaderboard = () => {
                   <div className="rank-section">
                     <span className="rank-number">
                       {placementRank === 1 ? (
-                        <img src={rank1} alt="Rank 1 Medal" className="leaderboard-rank-img" />
+                        <img src={rank1} alt="Rank 1 Medal" className="leaderboard-rank-img" width={28} height={28} loading="lazy" />
                       ) : placementRank === 2 ? (
-                        <img src={rank2} alt="Rank 2 Medal" className="leaderboard-rank-img" />
+                        <img src={rank2} alt="Rank 2 Medal" className="leaderboard-rank-img" width={28} height={28} loading="lazy" />
                       ) : placementRank === 3 ? (
-                        <img src={rank3} alt="Rank 3 Medal" className="leaderboard-rank-img" />
+                        <img src={rank3} alt="Rank 3 Medal" className="leaderboard-rank-img" width={28} height={28} loading="lazy" />
                       ) : (
                         `#${placementRank}`
                       )}

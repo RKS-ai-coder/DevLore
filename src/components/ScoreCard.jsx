@@ -1,11 +1,9 @@
-import React, { useState} from 'react'
-
 function ScoreCard(props) {
     return (
       <>
         <div className="score-card">
           <div className="result-circle">
-            <svg className="progress-ring" width="160" height="160">
+            <svg className="progress-ring" viewBox="0 0 160 160" width="160" height="160">
               <circle
                 className="progress-ring-track"
                 stroke="#e7fcf2"

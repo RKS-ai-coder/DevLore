@@ -1,40 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import Storage from '../utils/Storage'; 
+import { useMemo } from 'react';
+import Storage from '../utils/Storage';
+import { useAuth } from '../context/authContext';
 
 function QuizHistoryTable() {
-  const [bestQuizzes, setBestQuizzes] = useState([]);
+  const { currentUser } = useAuth();
 
-  useEffect(() => {
-    
-    const currentUser = Storage.get("currentUser");
+  const bestQuizzes = useMemo(() => {
     const historyKey = currentUser ? `quizHistory_${currentUser.username.toLowerCase()}` : null;
-
     const rawHistory = Storage.get(historyKey) || [];
-
     const difficultyWeights = { hard: 3, medium: 2, easy: 1 };
 
-    // Filter
     const sortedData = [...rawHistory].sort((a, b) => {
-
-      // Sort by Highest Score
       if (b.score !== a.score) return b.score - a.score;
 
-      // Sort by Difficulty
       const weightA = difficultyWeights[a.difficulty?.toLowerCase()] || 0;
       const weightB = difficultyWeights[b.difficulty?.toLowerCase()] || 0;
       if (weightB !== weightA) return weightB - weightA;
 
-      // Sort by Most Recent Timestamp if difficulty AND score are identical
-      const timeA = new Date(a.timestamp || a.date).getTime();
-      const timeB = new Date(b.timestamp || b.date).getTime();
+      const timeA = new Date(a.completedAt || a.date).getTime() || 0;
+      const timeB = new Date(b.completedAt || b.date).getTime() || 0;
       return timeB - timeA;
     });
 
-    setBestQuizzes(sortedData.slice(0, 5));
-  }, []);
+    return sortedData.slice(0, 5);
+  }, [currentUser]);
 
   if (bestQuizzes.length === 0) {
-    return null; 
+    return null;
   }
 
   return (
@@ -56,23 +48,23 @@ function QuizHistoryTable() {
           </thead>
           <tbody>
             {bestQuizzes.map((quiz, index) => {
-              const accuracy = quiz.totalQuestions > 0 ? Math.round((quiz.score / 10) * 100) : 0;
+              const accuracy = quiz.totalQuestions > 0 ? Math.round((quiz.score / quiz.totalQuestions) * 100) : 0;
               return (
                 <tr key={quiz.id || index}>
-                  <td className="category-col"><strong>{quiz.category}</strong></td>
-                  <td>
+                  <td className="category-col" data-label="Category"><strong>{quiz.category}</strong></td>
+                  <td data-label="Difficulty">
                     <span className={`diff-badge ${quiz.difficulty.toLowerCase()}`}>
                       {quiz.difficulty}
                     </span>
                   </td>
-                  <td className="score-col">{quiz.score}/{quiz.totalQuestions || 10}</td>
-                  <td>
+                  <td className="score-col" data-label="Score">{quiz.score}/{quiz.totalQuestions || 10}</td>
+                  <td data-label="Accuracy">
                     <div className="accuracy-bar">
                       <span className="accuracy-text">{accuracy}%</span>
                     </div>
                   </td>
-                  <td>{quiz.timeStamp} mins</td>
-                  <td className="date-col">{quiz.date}</td>
+                  <td data-label="Time Stamp">{quiz.timeStamp} mins</td>
+                  <td className="date-col" data-label="Date">{quiz.date}</td>
                 </tr>
               );
             })}

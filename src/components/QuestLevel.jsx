@@ -1,5 +1,3 @@
-import React from 'react'
-
 function QuestLevel(props) {
   return(
     <div className="intensity-container">
@@ -16,7 +14,7 @@ function QuestLevel(props) {
         id="Relaxed"
         onClick={(e) => props.onSelect(e.currentTarget.id)} 
         className="intensity-card relaxed">
-        <h4>Relaxed 1x</h4>
+        <h3>Relaxed 1x</h3>
         <p>Consistent learning, low pressure.</p>
         <div className="progress-bar"><div className="fill"></div></div>
       </div>
@@ -25,7 +23,7 @@ function QuestLevel(props) {
       id="Focused"
         onClick={(e) => props.onSelect(e.currentTarget.id)} 
       className="intensity-card focused">
-        <h4>Focused 1.5x</h4>
+        <h3>Focused 1.5x</h3>
         <p>Balanced challenge for active growth.</p>
         <div className="progress-bar"><div className="fill"></div></div>
       </div>
@@ -34,7 +32,7 @@ function QuestLevel(props) {
       id="Elite"
       onClick={(e) => props.onSelect(e.currentTarget.id)} 
       className="intensity-card elite">
-        <h4>Elite 3x</h4>
+        <h3>Elite 3x</h3>
         <p>High-speed mastery and expert tasks.</p>
         <div className="progress-bar"><div className="fill"></div></div>
         </div>

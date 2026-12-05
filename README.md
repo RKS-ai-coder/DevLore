@@ -1,242 +1,131 @@
-# DevLore - Master Trivia & Level Up Your Mind
+# DevLore
 
-A modern, gamified React quiz application where users journey through academic quests, earn experience points (XP), unlock levels, and battle for the top spot on a real-time global leaderboard.
+A React 19 trivia quiz app with XP progression, timed quests, answer review, and a local per-browser leaderboard.
 
+**Live Demo:** [Add live deployment URL](https://example.com)
+
+[![CI](https://github.com/RKS-ai-coder/DevLore/actions/workflows/ci.yml/badge.svg)](https://github.com/RKS-ai-coder/DevLore/actions/workflows/ci.yml)
+
+---
+
+## Screenshots
+
+| Desktop Dashboard (1280px) | Mobile Dashboard (375px) | Mobile Quiz (375px) |
+|---|---|---|
+| ![Desktop Home](docs/screenshots/desktop-home.png) | ![Mobile Home](docs/screenshots/mobile-home.png) | ![Mobile Quiz](docs/screenshots/mobile-quest.png) |
 
 ---
 
 ## Features
-### Core Functionality
-- **Dynamic Quest System**: Dynamically fetches 10 targeted trivia challenges from the Open Trivia DB API.
-- **Session-Scoped Authentication**: Seamless username initialization that protects individual user states and clears sessions on tab closures.
-- **Sandboxed Progress Tracking**: Complete data isolation using user-specific local storage scopes to prevent multi-user data bleeding.
-- **Real-Time Leaderboard**: A cross-tab synchronized competitive ranking matrix sorting users by Level and tie-breaking XP.
-- **Comprehensive Analytics**: Dashboard tracking featuring total quests completed, fluid average scores, and automated best category calculations.
 
-### Quiz Mechanics
-- **Diverse Domains**: 9 unique quiz categories spanning science, history, entertainment, and sports.
-- **Intensity Tiers**: 3 structural difficulty options (Relaxed/Easy, Focused/Medium, Elite/Hard).
-- **Time Attack**: A 10-minute automated countdown timer badge with built-in auto-submission fallback.
-- **Interactive Review**: Full post-quest question breakdowns with visual solution indicator highlights for selected vs. correct answers.
+- **Username-Based Sessions**: Enter a username to create a local profile or resume an existing one (case-insensitive). Protected routes redirect unauthenticated visits to `/login`.
+- **Configurable Quests**: Choose from 9 trivia categories (Anime & Manga, Politics, Computer Science, History, Sports, General Knowledge, Film, Mathematics, Geography) and 3 difficulty levels (Relaxed/Easy, Focused/Medium, Elite/Hard).
+- **Timed Quiz & Auto-Submit**: 10-question multiple-choice quizzes with a 10-minute countdown timer, progress bar, Prev/Next navigation, and automatic submission at `00:00`.
+- **Results & Quick Review**: SVG score ring, run summary (category, difficulty, time, attempted, score, XP, level), and question-by-question answer review.
+- **Dashboard & Top 5 History**: Displays current level, XP, quests completed, average score, best category, and top 5 runs sorted by score, difficulty, and completion time.
+- **Local Leaderboard (Per Browser)**: Ranks profiles stored in the current browser's `localStorage` by level and XP, with cross-tab updates via `storage` events.
+- **Responsive Layout**: Mobile-first CSS with a collapsible hamburger navigation menu (`<= 768px`) and stacked history cards (`<= 600px`).
 
-### User Experience
-- **Fluid Layout**: Completely responsive, mobile-first design architecture styled dynamically via modern CSS custom scaling.
-- **Visual Feedback**: Real-time progress tracking bar indicators displaying ongoing question iterations.
-- **Instant Sync**: Fully integrated window storage tracking triggers to immediately update components across inactive tabs.
 ---
 
 ## Tech Stack
-**Frontend:**
-- React 18+ with declarative React Router navigation management
-- Hooks architecture (`useState`, `useEffect`, layout optimization)
-- Synchronized client-side web storage engine (`localStorage` & `sessionStorage`)
-- Fluid, media-query optimized CSS3 configurations
 
-**Data Source / API:**
-- Open Trivia DB API (https://opentdb.com/api.php)
-
-**Deployment & Tools:**
-- Vite Bundler
-- Git & GitHub
-- Vercel Cloud Platform (Production Hosting)
+- **Frontend**: React 19, React Router 7, Context API (`AuthContext`)
+- **Styling**: Custom CSS (`src/index.css`), no CSS framework
+- **API**: [Open Trivia DB](https://opentdb.com/api.php)
+- **Build & Tooling**: Vite 8, ESLint 10
+- **Testing & CI**: Vitest, React Testing Library, jsdom, GitHub Actions
 
 ---
 
-## Data Structure
+## Getting Started
 
-### Storage Schemas
+### Run Locally
 
-#### Global Registry (`leaderboardUsers`)
-```json
-[
-  {
-    "username": "Rahul",
-    "xp": 45,
-    "level": 2,
-    "createdAt": "6/10/2026"
-  },
-  {
-    "username": "CodeNinja",
-    "xp": 120,
-    "level": 3,
-    "createdAt": "6/10/2026"
-  }
-]
+```bash
+npm ci
+npm run dev
 ```
 
-#### User Session Context (currentUser)
-```json
-{
-  "username": "Rahul",
-  "xp": 45,
-  "level": 2,
-  "createdAt": "6/10/2026"
-}
+### Run Tests & Checks
+
+```bash
+npm test
+npm run lint
+npm run build
 ```
 
-#### Isolated Performance History (quizHistory_[username])
-```json
-[
-  {
-    "score": 6,
-    "totalQuestions": 10,
-    "category": "Science: Mathematics",
-    "difficulty": "easy",
-    "timeStamp": "1.17",
-    "attempted": 10,
-    "date": "6/10/2026"
-  }
-]
-```
+Run tests with coverage:
 
-#### Isolated Snapshot Result (latestResult_[username])
-```json
-{
-  "score": 6,
-  "totalQuestions": 10,
-  "questions": [/* 10 fetched question objects */],
-  "timeStamp": "1.17",
-  "attempted": 10,
-  "selectedOption": { "0": "Algebra", "1": "Geometry" },
-  "category": "Science: Mathematics",
-  "difficulty": "easy",
-  "date": "6/10/2026"
-}
+```bash
+npx vitest run --coverage
 ```
 
 ---
 
-## How to Play
+## Project Structure
 
-1. **Initialize Session**: Enter a unique username on the portal gateway screen.
-2. **Select Focus**: Pick your category domain and assign an operational intensity tier.
-3. **Run the Quest**: Complete the 10 loaded questions before the countdown timer hits `00:00`.
-4. **Evaluate Results**: Check out your score ring, check details, and review the corrected solution options.
-5. **Climb Rankings**: Amass structural experience payouts to push your global academy level standing higher.
-
----
-
-## Progression Metrics
-
-* **Easy Intensity**: +10 Base XP per correct choice $\times$ 1 Multiplier (Up to 100 XP per match).
-* **Medium Intensity**: +10 Base XP per correct choice $\times$ 2 Multiplier (Up to 200 XP per match).
-* **Hard Intensity**: +10 Base XP per correct choice $\times$ 3 Multiplier (Up to 300 XP per match).
-* **Milestone Threshold**: Every 100 accumulative XP triggers an immediate character level upgrade.
-
----
-
-## Key Implementations
-
-### Sandboxed Web Storage Wrapper
-
-```javascript
-const Storage = {
-  get: (key) => {
-    try {
-      const value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : null;
-    } catch (error) {
-      console.error("Failed to parse stored data", error);
-      return null;
-    }
-  },
-  set: (key, value) => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (error) {
-      if (error.name === 'QuotaExceededError') {
-        console.error("Storage quota exceeded");
-      }
-      return false;
-    }
-  }
-};
-```
-
-### Tab Close Event Cleanup
-
-``` javascript
-useEffect(() => {
-  const handleTabClose = () => {
-    Storage.set("currentUser", null);
-  };
-  window.addEventListener("beforeunload", handleTabClose);
-  return () => window.removeEventListener("beforeunload", handleTabClose);
-}, []);
+```text
+src/
+├── assets/                   # WebP category/stat/rank images and avatar
+├── components/
+│   ├── Footer.jsx
+│   ├── Header.jsx
+│   ├── Nav.jsx               # Responsive navbar with mobile drawer
+│   ├── ProtectedRoute.jsx    # Redirects unauthenticated users to /login
+│   ├── QuestCategory.jsx
+│   ├── QuestLevel.jsx
+│   ├── QuestSummary.jsx
+│   ├── QuickReview.jsx
+│   ├── QuizHistoryTable.jsx  # Table on desktop, stacked cards <= 600px
+│   ├── ResultDetails.jsx
+│   ├── ResultPrizes.jsx
+│   ├── ScoreCard.jsx
+│   └── Stats.jsx
+├── context/
+│   ├── AuthContext.jsx       # AuthProvider managing currentUser state
+│   └── authContext.js        # Context & useAuth hook
+├── test/
+│   └── setup.js              # Vitest + Testing Library setup
+├── utils/
+│   ├── Storage.js            # localStorage / sessionStorage wrapper
+│   ├── api.js                # OpenTDB fetch, HTML decode, shuffle, retry
+│   └── progress.js           # calculateXp and applyXp helpers
+├── App.jsx                   # Routes & ProtectedRoute wrappers
+├── Home.jsx
+├── Leaderboard.jsx
+├── Login.jsx
+├── Questpage.jsx
+├── Quests.jsx
+├── Results.jsx
+├── index.css
+└── index.jsx
 ```
 
 ---
 
-## Learnings & Best Practices
+## Design Decisions
 
-This project demonstrates:
-
-**React Fundamentals**
-- Component composition
-- Hooks (useState, useEffect)
-- React Router navigation
-- State management patterns
-
-**API Integration**
-- Fetching from external APIs
-- Error handling
-- Data transformation (HTML entity decoding)
-- Answer shuffling algorithms
-
-**Data Persistence**
-- localStorage implementation
-- User session management
-- Data structure design
-
-**User Experience**
-- Responsive design
-- Real-time updates
-- Progress indicators
-- Clear user feedback
-
-**Code Organization**
-- File structure
-- Component separation
-- Utility functions
-- Consistent naming
+- **Session Handling**: `AuthContext` persists `currentUser` in `sessionStorage` via `Storage(..., { session: true })`. Sessions survive page refreshes, clear automatically when the browser tab closes, and update React state directly without `window.location.reload()`.
+- **XP & Level Formula (`src/utils/progress.js`)**: `calculateXp(score, difficulty)` awards `score * 10 * multiplier` XP (`easy`: `1`, `medium`: `2`, `hard`: `3`). `applyXp({ xp, level }, gained)` requires `level * 100` XP to advance from `level` to `level + 1`, carrying remaining XP across single or multi-level jumps.
+- **OpenTDB Integration with Retry (`src/utils/api.js`)**: Decodes HTML entities in fetched questions/answers and randomizes options with Fisher-Yates shuffle. When OpenTDB returns rate-limit `response_code: 5`, `fetchQuestions` waits 5 seconds and retries once automatically before surfacing an inline error with a manual `Retry` button on `/quests`.
+- **Storage Schema**:
+  - `sessionStorage["currentUser"]`: `{ username, xp, level, createdAt }`
+  - `localStorage["leaderboardUsers"]`: array of `{ username, xp, level, createdAt }`
+  - `localStorage["quizHistory_<username>"]`: array of `{ score, totalQuestions, questions, timeStamp, attempted, selectedOption, category, difficulty, date, completedAt }`
+  - `localStorage["latestResult_<username>"]`: latest completed quiz snapshot used as a fallback on `/quests/questpage/results`
 
 ---
 
-## Resources Used
+## Limitations
 
-- [React Documentation](https://react.dev)
-- [React Router Docs](https://reactrouter.com)
-- [Open Trivia DB API](https://opentdb.com/api_config.php)
-- [MDN Web Docs](https://developer.mozilla.org)
-- [CSS Tricks](https://css-tricks.com)
+- **No Backend**: All state and persistence live purely in the browser.
+- **No Real Accounts**: Login only checks a username string against local storage with no password, email, or authentication token.
+- **Local Leaderboard Only**: Leaderboard rankings and quiz history are per browser (`localStorage`) and are not shared across devices or browsers.
+- **External API Dependency**: Starting a quest requires network access to the public OpenTDB API and is subject to its availability and rate limits.
 
 ---
 
 ## License
 
-This project is open source and available under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## Acknowledgments
-
-- Open Trivia Database for the free API
-- React and web dev communities
-- All users who test and provide feedback
-
----
-
-## Stats
-
-- **Language**: JavaScript (React)
-- **Lines of Code**: ~3,500
-- **Components**: 15
-- **Pages**: 6
-
----
-
-**Last Updated**: June 2025  
-**Current Version**: 1.0.0  
-**Status**: Production Ready ✅
-
+MIT — see [LICENSE](LICENSE).

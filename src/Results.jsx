@@ -1,16 +1,14 @@
-import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ScoreCard from "./components/ScoreCard";
 import ResultDetails from "./components/ResultDetails";
 import QuickReview from "./components/QuickReview";
-import ResultPrizes from "./components/ResultPrizes";
-import Storage from './utils/Storage'; 
+import Storage from './utils/Storage';
+import { useAuth } from './context/authContext';
 
 const Results = () => {
-  const location = useLocation(); 
-  const navigate = useNavigate(); 
-
-  const currentUser = Storage.get("currentUser"); 
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { currentUser } = useAuth();
   
   const fallbackKey = currentUser 
     ? `latestResult_${currentUser.username.toLowerCase()}` 

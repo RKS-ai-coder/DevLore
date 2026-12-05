@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Storage from './utils/Storage';
+import { useAuth } from './context/authContext';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -35,20 +37,20 @@ const Login = () => {
     }
 
     // active login session is set to the profile found or created above
-    Storage.set("currentUser", userProfile);
-    
-    // Head over to home and refresh to force downstream layout updates
-    navigate("/"); 
-    window.location.reload();
+    login(userProfile);
+
+    // Head over to home without full page reload
+    navigate("/");
   };
 
   return (
-    <div className="login-screen-wrapper">
+    <main className="login-screen-wrapper">
       <form onSubmit={handleLogin} className="login-card">
-        <h2>Enter the DevLore</h2>
+        <h1>Enter the DevLore</h1>
         <p>Track your level status and compete on global rank boards</p>
         <input 
           type="text" 
+          aria-label="Username"
           placeholder="Enter unique username..." 
           value={username}
           onChange={(e) => setUsername(e.target.value)}
@@ -56,7 +58,7 @@ const Login = () => {
         />
         <button type="submit" className="login-btn">Initialize Session</button>
       </form>
-    </div>
+    </main>
   );
 };
 

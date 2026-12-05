@@ -39,6 +39,8 @@ const decodeQuestions = (questions) => {
 
 // Main Fetch Function
 
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 const fetchQuestions = async (categoryId, difficulty, amount = 10) => {
   // Using URLSearchParams to handle string formatting automatically
   const params = new URLSearchParams({
@@ -49,25 +51,31 @@ const fetchQuestions = async (categoryId, difficulty, amount = 10) => {
   });
 
   try {
-    const response = await fetch(`${API_BASE}?${params.toString()}`);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await fetch(`${API_BASE}?${params.toString()}`);
 
-    if (!response.ok) {
-      throw new Error(`Network response was not ok (Status: ${response.status})`);
-    }
+      if (!response.ok) {
+        throw new Error(`Network response was not ok (Status: ${response.status})`);
+      }
 
-    const data = await response.json();
+      const data = await response.json();
 
-    switch (data.response_code) {
-      case 0: // Success
-        return decodeQuestions(data.results);
-      case 1: // No Results
-        throw new Error("No questions found for this combination. Try a lower difficulty.");
-      case 2: // Invalid Parameter
-        throw new Error("Invalid request parameters.");
-      case 5: // Rate Limit
-        throw new Error("Too many requests. Please wait 5 seconds before trying again.");
-      default:
-        throw new Error("An unexpected error occurred while fetching quests.");
+      switch (data.response_code) {
+        case 0: // Success
+          return decodeQuestions(data.results);
+        case 1: // No Results
+          throw new Error("No questions found for this combination. Try a lower difficulty.");
+        case 2: // Invalid Parameter
+          throw new Error("Invalid request parameters.");
+        case 5: // Rate Limit — wait 5 seconds and retry once automatically
+          if (attempt === 0) {
+            await delay(5000);
+            continue;
+          }
+          throw new Error("Too many requests. Please wait a few seconds and click Retry.");
+        default:
+          throw new Error("An unexpected error occurred while fetching quests.");
+      }
     }
   } catch (error) {
     console.error("❌ API Error:", error.message);

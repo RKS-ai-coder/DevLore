@@ -1,5 +1,3 @@
-import React from 'react'
-
 function QuestSummary(props) {
 
 const categoryMap = {
@@ -15,20 +13,8 @@ const categoryMap = {
 };
 
   const categoryName = categoryMap[props.Category];
-
-  const [duration, setDuration] = React.useState()
-
-  React.useEffect(() => {
-  if (props.Level === "easy") {
-    setDuration(10);
-  } else if (props.Level === "medium") {
-    setDuration(15);
-  } else if (props.Level === "hard"){
-    setDuration(20);
-  } else {
-    setDuration()
-  }
-}, [props.Level]);
+  const durationMap = { easy: 10, medium: 15, hard: 20 };
+  const duration = durationMap[props.Level];
 
   return(
     <div className="quest-summary-container">
@@ -54,7 +40,9 @@ const categoryMap = {
         <div className="quest-key">Duration</div>
         <div className="quest-value">{duration} Mins</div>
       </div>
-      <button onClick={props.onSelect} className="begin-quest">Begin Quest</button>
+      <button onClick={props.onSelect} className="begin-quest" disabled={props.isLoading}>
+        {props.isLoading ? "Loading Quest..." : "Begin Quest"}
+      </button>
     </div>
   )
 }

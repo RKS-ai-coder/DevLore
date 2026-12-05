@@ -1,8 +1,16 @@
+const getStorage = (options) => {
+  if (options === true || options?.session) {
+    return sessionStorage;
+  }
+  return localStorage;
+};
+
 const Storage = {
   // Store an item
-  set: (key, value) => {
+  set: (key, value, options) => {
+    if (!key) return false;
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      getStorage(options).setItem(key, JSON.stringify(value));
       return true;
     } catch (error) {
       if (error.name === 'QuotaExceededError') {
@@ -11,35 +19,37 @@ const Storage = {
       return false;
     }
   },
-  
+
   // Retrieve an item
-  get: (key) => {
+  get: (key, options) => {
+    if (!key) return null;
     try {
-      const value = localStorage.getItem(key);
+      const value = getStorage(options).getItem(key);
       return value ? JSON.parse(value) : null;
-    } catch (error) {
+    } catch {
       console.error("Failed to parse stored data");
       return null;
     }
   },
-  
+
   // Remove an item
-  remove: (key) => {
+  remove: (key, options) => {
+    if (!key) return false;
     try {
-      localStorage.removeItem(key);
+      getStorage(options).removeItem(key);
       return true;
-    } catch (error) {
+    } catch {
       console.error("Failed to remove item");
       return false;
     }
   },
-  
+
   // Clear all items
-  clear: () => {
+  clear: (options) => {
     try {
-      localStorage.clear();
+      getStorage(options).clear();
       return true;
-    } catch (error) {
+    } catch {
       console.error("Failed to clear storage");
       return false;
     }

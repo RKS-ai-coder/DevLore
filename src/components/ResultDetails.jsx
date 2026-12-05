@@ -1,10 +1,13 @@
-import React from 'react'
-
 function ResultDetails(props) {
 
-  const difficulty = props.questions[0].difficulty
+  const firstQuestion = props.questions?.[0];
+  if (!firstQuestion) {
+    return null;
+  }
+
+  const difficulty = firstQuestion.difficulty
   const difficultyMap = { easy: "Relaxed", medium: "Focused", hard: "Elite" };
-  const questDifficulty = difficultyMap[difficulty];
+  const questDifficulty = difficultyMap[difficulty] || difficulty;
 
   return(
     <div className="result-summary-container">
