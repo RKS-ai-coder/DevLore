@@ -2,7 +2,7 @@
 
 A React 19 trivia quiz app with XP progression, timed quests, answer review, and a local per-browser leaderboard.
 
-**Live Demo:** [Add live deployment URL](https://example.com)
+**Live Demo:** [Add live deployment URL](https://dev-lore-wine.vercel.app/login)
 
 [![CI](https://github.com/RKS-ai-coder/DevLore/actions/workflows/ci.yml/badge.svg)](https://github.com/RKS-ai-coder/DevLore/actions/workflows/ci.yml)
 
